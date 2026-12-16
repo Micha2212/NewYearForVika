@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Новогоднее чудо для Вики ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Marck+Script&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- СНЕГ -->
+    <div class="snow-container" id="snow"></div>
+
+    <!-- ШАПКА -->
+    <header class="header">
+        <div class="logo">❤️ Для моей Вики</div>
+
+        <button class="music-button" id="musicButton">
+            🎵 Включить музыку
+        </button>
+    </header>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <main>
+
+        <section class="hero" id="home">
+            <div class="hero-content">
+
+                <div class="small-title">
+                    ✨ Особенное поздравление ✨
+                </div>
+
+                <h1>
+                    С наступающим Новым годом<br>
+                    <span> Котя!</span> ❤️
+                </h1>
+
+                <button class="main-button" id="letterButton">
+                    💌 Открыть моё поздравление
+                </button>
+
+            </div>
+        </section>
+
+        <!-- ОБРАТНЫЙ ОТСЧЁТ -->
+        <section class="countdown-section" id="countdown">
+
+            <h2>До Нового года осталось 🎄</h2>
+
+            <div class="countdown">
+
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <small>Дней</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <small>Часов</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <small>Минут</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <small>Секунд</small>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ГЛАВНЫЙ ПОДАРОК -->
+        <section class="main-gift-section" id="mainGiftSection" hidden>
+
+            <div class="main-gift-card">
+
+                <div class="main-gift-icon">🎁</div>
+
+                <h2>Главный подарок</h2>
+
+                <p>
+                    Для тебя приготовлено кое-что особенное.
+                    Этот сюрприз ждёт именно тебя ❤️
+                </p>
+
+                <button class="secondary-button" id="openMainGiftButton">
+                    Открыть главный подарок ❤️
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ОКНО ВВОДА ПАРОЛЯ -->
+        <div class="password-modal"
+             id="passwordModal"
+             aria-hidden="true">
+
+            <div class="password-modal-content">
+
+                <button class="password-close"
+                        id="closePasswordModal"
+                        type="button"
+                        aria-label="Закрыть">
+                    ×
+                </button>
+
+                <div class="password-modal-icon">🔐</div>
+
+                <h2>Особенный сюрприз</h2>
+
+                <p>Введи свой секретный пароль ❤️</p>
+
+                <form id="passwordForm">
+
+                    <input
+                        type="text"
+                        id="giftPasswordInput"
+                        placeholder="Твой секретный пароль"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button class="secondary-button"
+                            type="submit"
+                            id="submitGiftPassword">
+                        Проверить пароль
+                    </button>
+
+                </form>
+
+                <p id="giftStatusMessage"
+                   role="status"
+                   aria-live="polite"></p>
+
+            </div>
+
+        </div>
+
+        <!-- ФИНАЛЬНОЕ ПОЗДРАВЛЕНИЕ -->
+        <section class="final-gift-section"
+                 id="finalGiftSection"
+                 hidden>
+
+            <div class="final-gift-card">
+
+                <div class="final-gift-icon">🎄❤️</div>
+
+                <h2>С Новым 2027 годом, Котёнок!</h2>
+
+                <p>
+                    Я очень сильно тебя люблю, ты появилась в моей жизни в самый нужный момент,
+                    Спасибо тебе за все что ты сделала для меня, я желаю тебе
+                    Счастья, любви и всего самого наилучшего, этот сайт меньшее что я мог сделать
+                    чтобы показать на сколько сильно я тебя люблю и дорожу тобой, я очень сильно надеюсь
+                    что у нас с тобой все будет хорошо, я постараюсь сделать твой 2027 самым лучшим годом
+                    в твоей жизни, я обещаю тебе что буду находиться рядом с тобой и в радости и в горе хех,
+                    Люблю Тебя Мой Котенок
+                    P.s. Зайди в сбер там что-то есть
+
+                </p>
+
+                <div class="final-gift-decoration">✦ ✧ ✦</div>
+
+            </div>
+
+        </section>
+
+        <!-- ПИСЬМО -->
+        <section class="section" id="letter">
+
+            <h2>💌 Маленькое письмо для тебя</h2>
+
+            <div class="letter-card">
+
+                <div class="envelope" id="envelope">
+                    💌
+                </div>
+
+                <button class="secondary-button" id="openLetter">
+                    Открыть письмо ❤️
+                </button>
+
+                <div class="letter-content" id="letterContent">
+
+                    <h3>Мой Котенок</h3>
+
+                    <p>
+                        Совсем скоро наступит Новый 2027 год, и мне хочется пожелать тебе, чтобы он был наполнен улыбками, радостью и приятными моментами.
+
+                        Я очень рад, что мы есть друг у друга. Мне хочется, чтобы впереди у нас было ещё много счастливых моментов,
+                        тёплых воспоминаний, долгих разговоров и поводов улыбаться вместе.
+
+                        Пусть всё задуманное получается, а каждый новый день приносит что-нибудь хорошее.
+
+                        С наступающим Новым годом, Котенок! ❤️
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+<!-- НОВОГОДНИЙ ФОТОАЛЬБОМ -->
+<section class="section gift-section" id="gift">
+
+    <div class="album-intro">
+        <div class="album-sparkles">✦ ❄ ✦</div>
+
+        <h2>📖 Наши воспоминания</h2>
+
+        <p>Каждый момент с тобой — маленькое чудо ❤️</p>
+
+        <button class="secondary-button" id="openAlbum">
+            Открыть наш альбом ✨
+        </button>
+    </div>
+
+    <div class="album-book" id="albumBook" hidden>
+
+        <div class="album-spread" id="albumSpread">
+
+            <div class="album-page left-page">
+                <div class="page-decoration">❄</div>
+                <img id="leftPhoto" src="images/photo1.jpg"
+                     alt="Наше воспоминание">
+                <p id="leftCaption">Наши счастливые моменты ❤️</p>
+            </div>
+
+            <div class="album-page right-page">
+                <div class="page-decoration">✦</div>
+                <img id="rightPhoto" src="images/photo2.jpg"
+                     alt="Наше воспоминание">
+                <p id="rightCaption">Их хочется сохранить навсегда</p>
+            </div>
+
+        </div>
+
+        <div class="album-controls">
+            <button class="album-arrow" id="prevPage"
+                    aria-label="Предыдущий разворот">❮</button>
+
+            <span id="pageCounter">1 / 5</span>
+
+            <button class="album-arrow" id="nextPage"
+                    aria-label="Следующий разворот">❯</button>
+        </div>
+
+        <p class="album-hint">Перелистывай наши воспоминания ❄</p>
+
+        <div id="albumEnding" hidden>
+            <h2>И это только начало...</h2>
+            <p>Я надеюсь, что впереди нас ждёт ещё очень много счастливых моментов ❤️</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- МИНИ-ИГРА -->
+        <section class="section game-section" id="game">
+
+            <h2>❤️ Найди свою пару</h2>
+
+            <p>
+                Открой карточки и найди все одинаковые символы!
+            </p>
+
+            <div class="memory-info">
+                <span id="pairsFound">Найдено пар: 0 / 6</span>
+                <span id="movesCount">Ходы: 0</span>
+            </div>
+
+            <div class="memory-game" id="memoryGame"></div>
+
+            <p class="memory-message" id="memoryMessage"></p>
+
+            <button class="secondary-button" id="startGame">
+                Начать игру ❤️
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- ОСНОВНАЯ МУЗЫКА -->
+    <audio id="backgroundMusic" loop>
+        <source src="main.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ПОДВАЛ -->
+    <footer class="footer">
+
+        <div class="footer-card">
+
+            <div class="footer-sparkles">✦ ✧ ✦</div>
+
+            <h2>С любовью <span>❤️</span></h2>
+
+            <p>
+                Каждая деталь этого маленького мира
+                создана с любовью специально для тебя.
+            </p>
+
+            <div class="footer-signature">
+                Твой Миша <span>❤️</span>
+                <i>· 2027</i>
+            </div>
+
+            <div class="footer-decoration">
+                ❄️　✨　🎄　✨　❄️
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>

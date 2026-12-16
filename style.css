@@ -1,0 +1,1533 @@
+
+/* =====================================
+   1. ОСНОВНЫЕ НАСТРОЙКИ
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Comfortaa', sans-serif;
+    background: #10152b;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* =====================================
+   2. ФОН, СНЕГ И ДЕКОРАЦИИ
+===================================== */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(
+            rgba(10, 15, 35, 0.42),
+            rgba(10, 15, 35, 0.58)
+        ),
+        url("christmas-bg.png") center center / cover no-repeat;
+    z-index: -2;
+}
+
+.snow-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+/* Большая снежинка */
+.snow-container::before {
+    content: "❄";
+    position: fixed;
+    top: 15%;
+    left: 8%;
+    font-size: 220px;
+    color: rgba(255, 255, 255, 0.30);
+    text-shadow: 0 0 22px rgba(255, 255, 255, 0.28);
+    pointer-events: none;
+}
+
+/* Большая звёздочка */
+.snow-container::after {
+    content: "✦";
+    position: fixed;
+    bottom: 10%;
+    right: 10%;
+    font-size: 180px;
+    color: rgba(255, 255, 255, 0.32);
+    text-shadow: 0 0 25px rgba(255, 255, 255, 0.30);
+    pointer-events: none;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: white;
+    opacity: 0.8;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* =====================================
+   3. ШАПКА
+===================================== */
+
+.header {
+    width: 100%;
+    padding: 22px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 20;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 700;
+    color: #ffd9df;
+    text-shadow: 0 0 15px #ff5b83;
+    margin-right: auto;
+}
+
+.music-button {
+    padding: 12px 20px;
+    border-radius: 30px;
+    border: 1px solid #ff9aab;
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    transition: 0.3s;
+}
+
+.music-button:hover {
+    background: #b52d50;
+    box-shadow: 0 0 20px #ff557c;
+}
+
+/* =====================================
+   4. ГЛАВНЫЙ ЭКРАН
+===================================== */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 130px 20px 70px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 850px;
+    position: relative;
+    z-index: 2;
+    animation: appear 1.5s ease;
+}
+
+.small-title {
+    color: #ffd7a0;
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 90px);
+    line-height: 1.2;
+    margin-bottom: 25px;
+    color: #ffe6a3;
+    text-shadow:
+        0 0 8px rgba(255, 215, 130, 0.35),
+        0 0 20px rgba(255, 190, 90, 0.20);
+}
+
+.hero h1 span {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.8em;
+    font-weight: 400;
+    color: #ffd36e;
+    text-shadow:
+        0 0 8px rgba(255, 211, 110, 0.55),
+        0 0 22px rgba(255, 190, 70, 0.35);
+}
+
+.hero-text {
+    max-width: 600px;
+    margin: 0 auto 35px;
+    font-size: 17px;
+    line-height: 1.9;
+    color: #e7dce9;
+}
+
+.main-button,
+.secondary-button {
+    padding: 17px 30px;
+    border: 1px solid #ff8da5;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #e83d65, #9f234d);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 0 25px rgba(255, 70, 120, 0.35);
+    transition: 0.3s;
+}
+
+.main-button:hover,
+.secondary-button:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 0 35px rgba(255, 70, 120, 0.65);
+}
+
+/* =====================================
+   5. ОБРАТНЫЙ ОТСЧЁТ
+===================================== */
+
+.countdown-section {
+    padding: 75px 20px;
+    text-align: center;
+}
+
+.countdown-section h2,
+.section h2 {
+    font-size: clamp(23px, 4vw, 35px);
+    margin-bottom: 35px;
+    color: #ffcfdb;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.time-box {
+    width: 115px;
+    padding: 22px 10px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 180, 200, 0.3);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.time-box span {
+    display: block;
+    font-size: 35px;
+    color: #ff9caf;
+    font-weight: 700;
+}
+
+.time-box small {
+    display: block;
+    margin-top: 8px;
+    color: #ddd;
+}
+
+/* =====================================
+   6. ОБЩИЕ СЕКЦИИ
+===================================== */
+
+.section {
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.section p {
+    color: #e6dce5;
+    line-height: 1.8;
+}
+
+/* =====================================
+   7. ПИСЬМО — PREMIUM GLASS EFFECT
+===================================== */
+
+.letter-card {
+    position: relative;
+    isolation: isolate;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 40px 25px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.15),
+        rgba(255, 255, 255, 0.035)
+    );
+
+    border: 1px solid rgba(255, 220, 160, 0.75);
+    border-radius: 30px;
+
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.35),
+        inset 0 -1px 3px rgba(255, 255, 255, 0.12),
+        0 10px 40px rgba(0, 0, 0, 0.25),
+        0 0 25px rgba(255, 200, 110, 0.20),
+        0 0 60px rgba(255, 200, 110, 0.08);
+
+    overflow: hidden;
+}
+
+/* Внутренние блики стекла */
+
+.letter-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(255, 255, 255, 0.22),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 90%,
+            rgba(255, 215, 130, 0.12),
+            transparent 40%
+        ),
+        linear-gradient(
+            125deg,
+            rgba(255, 255, 255, 0.12),
+            transparent 45%,
+            rgba(255, 220, 160, 0.06)
+        );
+
+    pointer-events: none;
+}
+
+/* Верхний блик */
+
+.letter-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 8%;
+    width: 84%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.8),
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+.letter-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.envelope {
+    font-size: 85px;
+    margin-bottom: 25px;
+    animation: floating 3s ease-in-out infinite;
+}
+
+/* Открытое письмо */
+
+.letter-content {
+    display: none;
+    margin-top: 30px;
+    padding: 30px;
+
+    background: rgba(255, 240, 232, 0.96);
+    color: #82354d;
+
+    border: 1px solid rgba(255, 220, 190, 0.8);
+    border-radius: 18px;
+
+    line-height: 1.9;
+    animation: appear 0.7s ease;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.15),
+        inset 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.letter-content h3 {
+    font-family: 'Marck Script', cursive;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.letter-content p {
+    color: #82354d;
+}
+
+/* =====================================
+   8. ПОДАРОК — PREMIUM GLASS EFFECT
+===================================== */
+
+.gift-section {
+    position: relative;
+    isolation: isolate;
+
+    width: calc(100% - 40px);
+    max-width: 950px;
+    margin: 60px auto;
+    padding: 75px 25px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.15),
+        rgba(255, 255, 255, 0.035)
+    );
+
+    border: 1px solid rgba(255, 220, 160, 0.75);
+    border-radius: 30px;
+
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.35),
+        inset 0 -1px 3px rgba(255, 255, 255, 0.12),
+        0 10px 40px rgba(0, 0, 0, 0.25),
+        0 0 25px rgba(255, 200, 110, 0.20),
+        0 0 60px rgba(255, 200, 110, 0.08);
+
+    overflow: hidden;
+}
+
+.gift-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(255, 255, 255, 0.22),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 90%,
+            rgba(255, 215, 130, 0.12),
+            transparent 40%
+        ),
+        linear-gradient(
+            125deg,
+            rgba(255, 255, 255, 0.12),
+            transparent 45%,
+            rgba(255, 220, 160, 0.06)
+        );
+
+    pointer-events: none;
+}
+
+.gift-section::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 8%;
+    width: 84%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.8),
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+.gift-section > * {
+    position: relative;
+    z-index: 1;
+}
+
+.gift-box {
+    font-size: 100px;
+    margin: 30px 0;
+    transition: transform 0.5s ease;
+}
+
+.gift-message {
+    display: none;
+    margin-top: 25px;
+    font-size: 22px;
+    color: #ffe6a3;
+    text-shadow: 0 0 15px rgba(255, 200, 110, 0.5);
+    animation: appear 0.7s ease;
+}
+
+/* =====================================
+   5. ИГРА «НАЙДИ СВОЮ ПАРУ»
+===================================== */
+
+.memory-info {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+    color: white;
+    font-weight: 600;
+}
+
+.memory-game {
+    width: min(100%, 520px);
+    margin: 0 auto 25px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.memory-card {
+    aspect-ratio: 1;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: white;
+    font-size: clamp(25px, 5vw, 42px);
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+}
+
+.memory-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.24);
+}
+
+.memory-card.flipped {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotateY(180deg);
+}
+
+.memory-card.matched {
+    background: rgba(255, 215, 150, 0.3);
+    border-color: rgba(255, 230, 170, 0.8);
+    box-shadow: 0 0 20px rgba(255, 220, 150, 0.3);
+    cursor: default;
+}
+
+.memory-message {
+    min-height: 30px;
+    margin: 20px 0;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 500px) {
+    .memory-game {
+        gap: 9px;
+    }
+
+    .memory-card {
+        border-radius: 13px;
+    }
+
+    .memory-info {
+        gap: 15px;
+        font-size: 14px;
+    }
+}
+
+/* =====================================
+   НОВЫЙ РОМАНТИЧНЫЙ ПОДВАЛ
+===================================== */
+
+.footer {
+    position: relative;
+    padding: 75px 20px 65px;
+    text-align: center;
+    background: linear-gradient(
+        to bottom,
+        rgba(10, 15, 35, 0.05),
+        rgba(10, 15, 35, 0.55)
+    );
+    overflow: hidden;
+}
+
+.footer-card {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 45px 25px 35px;
+    border: 1px solid rgba(255, 190, 220, 0.35);
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.075);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow:
+        0 0 35px rgba(255, 100, 160, 0.12),
+        inset 0 0 30px rgba(255, 255, 255, 0.035);
+}
+
+.footer-card::before,
+.footer-card::after {
+    content: "❄";
+    position: absolute;
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 55px;
+    pointer-events: none;
+    animation: floating 4s ease-in-out infinite;
+}
+
+.footer-card::before {
+    top: 20px;
+    left: 25px;
+}
+
+.footer-card::after {
+    bottom: 20px;
+    right: 25px;
+    animation-delay: 1s;
+}
+
+.footer-sparkles {
+    color: #ffd9a8;
+    font-size: 24px;
+    letter-spacing: 15px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px #ffb9d1;
+}
+
+.footer h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(42px, 7vw, 65px);
+    font-weight: 400;
+    color: #ff9fca;
+    margin-bottom: 18px;
+
+    text-shadow:
+        0 0 10px rgba(255, 120, 180, 0.8),
+        0 0 30px rgba(255, 80, 150, 0.5);
+}
+
+.footer h2 span {
+    font-family: sans-serif;
+    font-size: 0.65em;
+}
+
+.footer p {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #f0e2f0;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.footer-signature {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 13px 30px;
+    border: 1px solid rgba(255, 150, 195, 0.55);
+    border-radius: 40px;
+
+    background: rgba(255, 150, 195, 0.10);
+
+    color: #ffe4ef;
+    font-family: 'Marck Script', cursive;
+    font-size: 25px;
+
+    box-shadow:
+        0 0 20px rgba(255, 100, 160, 0.18),
+        inset 0 0 15px rgba(255, 255, 255, 0.04);
+}
+
+.footer-signature span {
+    color: #ff80ac;
+}
+
+.footer-signature i {
+    font-style: normal;
+    color: #ffd7a0;
+    margin-left: 5px;
+}
+
+.footer-decoration {
+    margin-top: 30px;
+    font-size: 23px;
+    letter-spacing: 5px;
+    opacity: 0.85;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+}
+
+/* Адаптация под телефоны */
+@media (max-width: 600px) {
+    .footer {
+        padding: 55px 15px 40px;
+    }
+
+    .footer-card {
+        padding: 40px 18px 30px;
+        border-radius: 23px;
+    }
+
+    .footer-card::before,
+    .footer-card::after {
+        font-size: 35px;
+    }
+
+    .footer p {
+        font-size: 13px;
+    }
+
+    .footer-signature {
+        font-size: 21px;
+        padding: 11px 20px;
+    }
+
+    .footer-decoration {
+        font-size: 18px;
+        letter-spacing: 2px;
+    }
+}
+
+
+/* =====================================
+   11. АНИМАЦИИ
+===================================== */
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   12. АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
+===================================== */
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 17px 15px;
+        align-items: flex-start;
+    }
+
+    .logo {
+        font-size: 13px;
+    }
+
+    .music-button {
+        font-size: 11px;
+        padding: 10px 12px;
+    }
+
+    .hero {
+        min-height: 90vh;
+        padding: 110px 18px 50px;
+    }
+
+    /* Большие декорации на телефоне */
+
+    .snow-container::before {
+        font-size: 110px;
+        left: 2%;
+    }
+
+    .snow-container::after {
+        font-size: 100px;
+        right: 3%;
+    }
+
+    .small-title {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .hero-text {
+        font-size: 14px;
+    }
+
+    .main-button,
+    .secondary-button {
+        padding: 14px 20px;
+        font-size: 13px;
+    }
+
+    .countdown-section,
+    .section {
+        padding: 60px 15px;
+    }
+
+    .countdown {
+        gap: 10px;
+    }
+
+    .time-box {
+        width: 75px;
+        padding: 15px 5px;
+    }
+
+    .time-box span {
+        font-size: 25px;
+    }
+
+    .time-box small {
+        font-size: 10px;
+    }
+
+    .letter-card {
+        padding: 25px 15px;
+    }
+
+    .letter-content {
+        padding: 20px 15px;
+    }
+
+    .gift-section {
+        width: calc(100% - 24px);
+        margin: 40px auto;
+        padding: 55px 15px;
+        border-radius: 22px;
+
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+    }
+
+    .gift-box {
+        font-size: 75px;
+    }
+
+    .game-area {
+        height: 190px;
+    }
+
+    .footer {
+        padding: 40px 15px;
+    }
+}
+
+/* =====================================
+   13. УМЕНЬШЕНИЕ АНИМАЦИЙ
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.footer {
+    width: 100%;
+    padding: 25px 0;
+    background: rgba(5, 10, 25, 0.25);
+}
+
+.footer-card {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 25px 20px 20px;
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+
+    background: rgba(255, 255, 255, 0.075);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow:
+        0 0 25px rgba(255, 100, 160, 0.10),
+        inset 0 0 25px rgba(255, 255, 255, 0.035);
+}
+
+.footer-sparkles {
+    font-size: 17px;
+    margin-bottom: 8px;
+    letter-spacing: 12px;
+}
+
+.footer h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.footer p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.footer-signature {
+    margin-top: 16px;
+    padding: 9px 24px;
+    font-size: 21px;
+}
+
+.footer-decoration {
+    margin-top: 17px;
+    font-size: 19px;
+}
+
+.footer-card::before,
+.footer-card::after {
+    font-size: 38px;
+}
+
+@media (max-width: 600px) {
+    .footer {
+        padding: 20px 0;
+    }
+
+    .footer-card {
+        padding: 25px 15px 20px;
+    }
+
+    .footer h2 {
+        font-size: 28px;
+    }
+
+    .footer p {
+        font-size: 12px;
+    }
+
+    .footer-signature {
+        font-size: 19px;
+    }
+}
+
+
+
+
+
+
+/* =====================================
+   ФИНАЛЬНОЕ РАСПОЛОЖЕНИЕ СТРАНИЦЫ
+===================================== */
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Основная часть растягивается, если контента мало */
+body > main {
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+/* Подвал всегда последний и не оставляет за собой зазор */
+body > footer.footer {
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    margin: auto 0 0;
+    padding-bottom: max(25px, env(safe-area-inset-bottom));
+}
+
+
+/* =====================================
+   ОКОНЧАТЕЛЬНОЕ ПРИЖАТИЕ ПОДВАЛА К НИЗУ
+   Эти правила должны оставаться последними
+===================================== */
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+body > main {
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+body > footer.footer {
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    margin-top: auto;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-bottom: 0;
+}
+
+body > footer.footer .footer-card {
+    margin-bottom: 0;
+}
+
+
+/* =====================================
+   14. ГЛАВНЫЙ ПОДАРОК
+===================================== */
+
+.main-gift-section {
+    padding: 75px 20px;
+    text-align: center;
+    animation: appear 1s ease;
+}
+
+.main-gift-section[hidden],
+.final-gift-section[hidden] {
+    display: none !important;
+}
+
+.main-gift-card,
+.final-gift-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 50px 30px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.16),
+        rgba(255, 255, 255, 0.045)
+    );
+
+    border: 1px solid rgba(255, 220, 160, 0.75);
+    border-radius: 30px;
+
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.35),
+        0 10px 40px rgba(0, 0, 0, 0.25),
+        0 0 35px rgba(255, 200, 110, 0.18);
+}
+
+.main-gift-card::before,
+.final-gift-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(255, 255, 255, 0.2),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 90%,
+            rgba(255, 215, 130, 0.13),
+            transparent 40%
+        );
+}
+
+.main-gift-icon {
+    font-size: 85px;
+    margin-bottom: 20px;
+    animation: floating 3s ease-in-out infinite;
+}
+
+.main-gift-card h2,
+.final-gift-card h2 {
+    color: #ffe0a0;
+    font-size: clamp(25px, 5vw, 36px);
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(255, 200, 110, 0.35);
+}
+
+.main-gift-card p,
+.final-gift-card p {
+    max-width: 520px;
+    margin: 0 auto 30px;
+    color: #f1e4ed;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* =====================================
+   15. ОКНО ВВОДА ПАРОЛЯ
+===================================== */
+
+.password-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: rgba(5, 8, 24, 0.78);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.password-modal.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.password-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    padding: 45px 30px;
+
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.17),
+        rgba(255, 255, 255, 0.055)
+    );
+
+    border: 1px solid rgba(255, 210, 170, 0.7);
+    border-radius: 28px;
+
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.4),
+        0 0 35px rgba(255, 100, 150, 0.15);
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    transform: translateY(25px) scale(0.95);
+    transition: transform 0.35s ease;
+}
+
+.password-modal.active .password-modal-content {
+    transform: translateY(0) scale(1);
+}
+
+.password-modal-icon {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.password-modal-content h2 {
+    color: #ffe0a0;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.password-modal-content > p {
+    color: #f1dce8;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.password-close {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+
+    width: 35px;
+    height: 35px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+
+    font-size: 27px;
+    line-height: 1;
+
+    transition: 0.3s;
+}
+
+.password-close:hover {
+    background: rgba(255, 90, 130, 0.5);
+    transform: rotate(90deg);
+}
+
+#passwordForm {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+#giftPasswordInput {
+    width: 100%;
+    padding: 16px 18px;
+
+    border: 1px solid rgba(255, 190, 210, 0.55);
+    border-radius: 15px;
+
+    outline: none;
+
+    background: rgba(10, 15, 35, 0.55);
+    color: white;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    transition: 0.3s;
+}
+
+#giftPasswordInput::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+#giftPasswordInput:focus {
+    border-color: #ff9caf;
+    box-shadow: 0 0 18px rgba(255, 100, 150, 0.3);
+}
+
+#submitGiftPassword:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+/* Сообщения о состоянии подарка */
+
+#giftStatusMessage {
+    min-height: 25px;
+    margin-top: 20px;
+    margin-bottom: 0;
+
+    color: #ffe6a3;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =====================================
+   16. ОЖИДАНИЕ ПОДТВЕРЖДЕНИЯ
+===================================== */
+
+#giftStatusMessage.waiting {
+    animation: statusPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+    0%, 100% {
+        opacity: 0.65;
+    }
+
+    50% {
+        opacity: 1;
+        text-shadow: 0 0 15px #ffd36e;
+    }
+}
+
+/* =====================================
+   17. ФИНАЛЬНЫЙ ПОДАРОК
+===================================== */
+
+.final-gift-section {
+    padding: 80px 20px;
+    text-align: center;
+    animation: appear 1.2s ease;
+}
+
+.final-gift-card {
+    max-width: 800px;
+    padding: 60px 35px;
+
+    border-color: rgba(255, 190, 220, 0.75);
+
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.25),
+        0 0 35px rgba(255, 100, 160, 0.2),
+        0 0 80px rgba(255, 200, 110, 0.12);
+}
+
+.final-gift-icon {
+    font-size: 75px;
+    margin-bottom: 25px;
+    animation: floating 3s ease-in-out infinite;
+}
+
+.final-gift-card h2 {
+    color: #ffd9a0;
+}
+
+.final-gift-card p {
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.final-gift-decoration {
+    color: #ffd9a0;
+    font-size: 28px;
+    letter-spacing: 12px;
+    text-shadow: 0 0 20px rgba(255, 200, 110, 0.7);
+}
+
+/* =====================================
+   18. МОБИЛЬНАЯ АДАПТАЦИЯ
+===================================== */
+
+@media (max-width: 600px) {
+
+    .main-gift-section,
+    .final-gift-section {
+        padding: 55px 15px;
+    }
+
+    .main-gift-card,
+    .final-gift-card {
+        padding: 40px 20px;
+        border-radius: 23px;
+    }
+
+    .main-gift-icon {
+        font-size: 70px;
+    }
+
+    .final-gift-icon {
+        font-size: 60px;
+    }
+
+    .main-gift-card p,
+    .final-gift-card p {
+        font-size: 13px;
+    }
+
+    .password-modal-content {
+        padding: 40px 20px;
+        border-radius: 23px;
+    }
+
+    .password-modal-content h2 {
+        font-size: 22px;
+    }
+
+    #giftPasswordInput {
+        font-size: 14px;
+    }
+}
+
+
+/* =====================================
+   НОВОГОДНИЙ ФОТОАЛЬБОМ
+===================================== */
+
+.album-intro {
+    text-align: center;
+}
+
+.album-sparkles {
+    color: #ffd36e;
+    font-size: 30px;
+    letter-spacing: 12px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px rgba(255, 211, 110, 0.8);
+}
+
+.album-intro h2 {
+    color: #ffe3a3;
+    text-shadow: 0 0 20px rgba(255, 211, 110, 0.4);
+}
+
+.album-book {
+    max-width: 1000px;
+    margin: 45px auto 0;
+    animation: appear 1s ease;
+}
+
+.album-spread {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    perspective: 1800px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.album-page {
+    position: relative;
+    min-width: 0;
+    min-height: 390px;
+    padding: 28px;
+    background: linear-gradient(135deg, #fff8e9, #ead9b9);
+    color: #34405a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.left-page {
+    border-right: 1px solid rgba(120, 90, 50, 0.35);
+}
+
+.right-page {
+    border-left: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.album-page img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    padding: 8px;
+    background: white;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18);
+}
+
+.album-page p {
+    margin: 20px 0 0;
+    color: #47516a;
+    font-family: 'Marck Script', cursive;
+    font-size: 21px;
+    text-align: center;
+}
+
+.page-decoration {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: #c49a48;
+    font-size: 25px;
+}
+
+.album-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    margin-top: 25px;
+    color: #ffe3a3;
+    font-size: 18px;
+}
+
+.album-arrow {
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255, 220, 150, 0.7);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffe3a3;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.album-arrow:hover {
+    background: rgba(255, 211, 110, 0.25);
+    transform: scale(1.1);
+}
+
+.album-arrow:disabled {
+    opacity: 0.3;
+    cursor: default;
+    transform: none;
+}
+
+.album-hint {
+    margin-top: 18px;
+    color: #e8dfd0;
+    font-size: 13px;
+}
+
+#albumEnding {
+    margin: 35px auto 0;
+    padding: 30px 20px;
+    border: 1px solid rgba(255, 211, 110, 0.5);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    animation: appear 1s ease;
+}
+
+#albumEnding h2 {
+    color: #ffe3a3;
+}
+
+@media (max-width: 600px) {
+    .album-page {
+        min-height: 250px;
+        padding: 12px;
+    }
+
+    .album-page img {
+        height: 180px;
+        padding: 5px;
+    }
+
+    .album-page p {
+        font-size: 14px;
+        margin-top: 12px;
+    }
+
+    .album-controls {
+        gap: 22px;
+    }
+
+    .album-arrow {
+        width: 42px;
+        height: 42px;
+    }
+}
