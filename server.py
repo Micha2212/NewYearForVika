@@ -30,6 +30,9 @@ app = Flask(__name__)
 
 API_URL = f"https://api.telegram.org/bot{BOT_TOKEN}"
 
+polling_thread = None
+polling_lock = threading.Lock()
+
 
 # =====================================
 # 2. БАЗА ДАННЫХ
@@ -78,12 +81,17 @@ def init_database():
             VALUES (1, 'ready')
         """)
 
+    print("База данных успешно инициализирована.")
+
 
 def get_status():
     with get_connection() as connection:
         result = connection.execute(
             "SELECT status FROM gift WHERE id = 1"
         ).fetchone()
+
+    if result is None:
+        return "ready"
 
     return result["status"]
 
@@ -152,9 +160,9 @@ def answer_callback(callback_id, message):
 def handle_callback(callback):
     callback_id = callback["id"]
 
-    # Управлять подарком может только владелец бота
     telegram_user_id = str(callback["from"]["id"])
 
+    # Управлять подарком может только владелец бота
     if telegram_user_id != str(CHAT_ID):
         answer_callback(callback_id, "Нет доступа.")
         return
@@ -196,10 +204,24 @@ def handle_callback(callback):
         print("Разрешена повторная попытка ввода пароля.")
 
 
+# =====================================
+# 5. ПОЛУЧЕНИЕ ОБНОВЛЕНИЙ TELEGRAM
+# =====================================
+
 def telegram_polling():
     offset = None
 
     print("Telegram-бот ожидает команды...")
+
+    # Отключаем webhook, чтобы использовать getUpdates
+    try:
+        telegram_request(
+            "deleteWebhook",
+            {"drop_pending_updates": False}
+        )
+        print("Webhook отключён.")
+    except Exception as error:
+        print("Не удалось отключить webhook:", error)
 
     while True:
         try:
@@ -226,8 +248,27 @@ def telegram_polling():
             time.sleep(3)
 
 
+def start_telegram_polling():
+    global polling_thread
+
+    if not BOT_TOKEN or not CHAT_ID:
+        print("Telegram-бот не запущен: отсутствует BOT_TOKEN или CHAT_ID.")
+        return
+
+    with polling_lock:
+        if polling_thread is not None and polling_thread.is_alive():
+            return
+
+        polling_thread = threading.Thread(
+            target=telegram_polling,
+            daemon=True
+        )
+
+        polling_thread.start()
+
+
 # =====================================
-# 5. НАСТРОЙКА CORS
+# 6. НАСТРОЙКА CORS
 # =====================================
 
 @app.after_request
@@ -254,7 +295,7 @@ def add_cors_headers(response):
 
 
 # =====================================
-# 6. ПОЛУЧЕНИЕ СОСТОЯНИЯ ПОДАРКА
+# 7. ПОЛУЧЕНИЕ СОСТОЯНИЯ ПОДАРКА
 # =====================================
 
 @app.route("/api/status", methods=["GET"])
@@ -266,7 +307,7 @@ def gift_status():
 
 
 # =====================================
-# 7. ПРОВЕРКА ПАРОЛЯ
+# 8. ПРОВЕРКА ПАРОЛЯ
 # =====================================
 
 @app.route("/api/activate", methods=["POST"])
@@ -276,6 +317,12 @@ def activate_gift():
         return jsonify({
             "success": False,
             "message": "Пароль подарка не настроен."
+        }), 500
+
+    if not BOT_TOKEN or not CHAT_ID:
+        return jsonify({
+            "success": False,
+            "message": "Telegram-бот не настроен."
         }), 500
 
     data = request.get_json(silent=True) or {}
@@ -307,7 +354,6 @@ def activate_gift():
             "status": "rejected_waiting_admin"
         })
 
-    # Сравнение пароля на сервере
     password_is_correct = hmac.compare_digest(
         entered_password.encode("utf-8"),
         GIFT_PASSWORD.encode("utf-8")
@@ -367,16 +413,25 @@ def activate_gift():
 
 
 # =====================================
-# 8. ЗАПУСК
+# 9. АВТОМАТИЧЕСКАЯ ИНИЦИАЛИЗАЦИЯ
+# =====================================
+
+# Выполняется и при запуске через Gunicorn
+init_database()
+
+
+# =====================================
+# 10. ЗАПУСК
 # =====================================
 
 if __name__ == "__main__":
 
     if not BOT_TOKEN or not CHAT_ID or not GIFT_PASSWORD:
-        print("ОШИБКА: Проверь настройки BOT_TOKEN, CHAT_ID и GIFT_PASSWORD в .env")
+        print(
+            "ОШИБКА: Проверь настройки "
+            "BOT_TOKEN, CHAT_ID и GIFT_PASSWORD."
+        )
         sys.exit(1)
-
-    init_database()
 
     if "--test-telegram" in sys.argv:
         try:
@@ -393,16 +448,7 @@ if __name__ == "__main__":
             print("Ошибка:", error)
 
     else:
-        try:
-            telegram_request("deleteWebhook", {"drop_pending_updates": False})
-        except Exception as error:
-            print("Не удалось отключить webhook:", error)
-
-        polling_thread = threading.Thread(
-            target=telegram_polling,
-            daemon=True
-        )
-        polling_thread.start()
+        start_telegram_polling()
 
         port = int(os.environ.get("PORT", 5000))
 
@@ -415,3 +461,7 @@ if __name__ == "__main__":
             debug=False,
             use_reloader=False
         )
+
+else:
+    # Этот блок выполняется при запуске через Gunicorn
+    start_telegram_polling()
