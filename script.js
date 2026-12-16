@@ -363,7 +363,7 @@ updateMusicButton();
 // 7. ГЛАВНЫЙ ПОДАРОК — НАСТРОЙКИ
 // =====================================
 
-const API_BASE_URL = "http://127.0.0.1:5000";
+const API_BASE_URL = "https://newyearforvika.onrender.com";
 
 const openMainGiftButton = document.getElementById("openMainGiftButton");
 const passwordModal = document.getElementById("passwordModal");
